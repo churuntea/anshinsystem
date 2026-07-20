@@ -1,0 +1,22 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: '0 1 */3 * *'
+  workflow_dispatch: {}
+
+jobs:
+  ping-projects:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping 安信地產 (AnShin)
+        run: |
+          curl -s -o /dev/null -w "安信地產 status: %{http_code}\n" \
+            "https://smahmzzxyuwcasafxukq.supabase.co/rest/v1/" \
+            -H "apikey: ${{ secrets.SUPABASE_ANSHIN_KEY }}"
+
+      - name: Ping 初潤製茶所 (churuntea)
+        run: |
+          curl -s -o /dev/null -w "初潤製茶所 status: %{http_code}\n" \
+            "https://bmyaedydigsqgioeykna.supabase.co/rest/v1/" \
+            -H "apikey: ${{ secrets.SUPABASE_CHURUNTEA_KEY }}"
